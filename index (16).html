@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027 — Two birds, one little question</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0e1a36;--blue:#3d547a;--cream:#f7eeda;--gold:#e2bd78;--rose:#dca99a;--ink:#2d3350}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--cream);font:1.2rem/1.7 "Cormorant Garamond",Georgia,serif;overflow-x:hidden}
+.js:not(.open) #journey{display:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 20px}
+h1{font-weight:400;font-size:clamp(2.6rem,11vw,5.5rem);line-height:1.1;letter-spacing:.03em;text-wrap:balance}
+h2{font-weight:600;font-size:2rem;color:var(--gold)}
+.lead{max-width:30ch;margin:22px 0 34px;font-style:italic;font-size:1.35rem}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.cta{background:var(--gold);color:var(--night);border:0;border-radius:40px;padding:12px 34px;font-weight:600;box-shadow:0 0 28px #e2bd7866;transition:transform .25s}
+.cta:hover{transform:translateY(-3px)}
+.birds{width:min(260px,70vw);height:90px;margin-bottom:28px;overflow:visible}
+.bird{animation:glide 6s ease-in-out infinite}
+.bird+.bird{animation-delay:-2.2s}
+.wing{transform-origin:0 0;animation:flap 1.6s ease-in-out infinite}
+.fly{animation:arrive 4s ease-out both}
+@keyframes glide{50%{translate:6px -9px}}
+@keyframes flap{50%{transform:scaleY(.35)}}
+@keyframes arrive{from{opacity:0;translate:-60px 20px}}
+#journey{background:linear-gradient(transparent,#263a63 25%,#6f7598 55%,#dca99a 80%,#f7dfb0)}
+#letterSec{justify-content:flex-start}
+.player{width:min(440px,100%);margin:20px 0 40px;padding:18px;border:1px solid #e2bd7866;border-radius:18px;background:#0e1a36cc}
+.player p{line-height:1.4}
+.player small{display:block;opacity:.8}
+.row{display:flex;align-items:center;gap:14px;margin-top:12px}
+#play{flex:none;width:50px;height:50px;border-radius:50%;border:0;background:var(--gold);color:var(--night);font-size:1.1rem}
+#play:disabled{opacity:.45;cursor:default}
+.track{flex:1;min-width:0;font-size:.95rem}
+input[type=range]{width:100%;accent-color:var(--gold);height:24px}
+.times{display:flex;justify-content:space-between}
+#note{width:20px;color:var(--gold);font-size:1.5rem;opacity:.5}
+.playing #note{opacity:1;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -6px;rotate:10deg}}
+#err{color:#ffd5c8;font-size:1rem}
+.paper{width:min(640px,100%);text-align:left;color:var(--ink);background:repeating-linear-gradient(transparent 0 35px,#3d547a18 35px 36px),#fbf4e3;border-radius:4px;padding:40px clamp(20px,6vw,56px);box-shadow:0 24px 60px #0007;font:500 1.5rem/36px Caveat,"Segoe Script",cursive}
+.paper p{margin-bottom:36px}
+.paper .q{text-align:center;font-weight:700;font-size:clamp(2.5rem,10vw,3.8rem);line-height:1.2;color:#365087;margin:54px 0;text-wrap:balance}
+.paper .sign{text-align:right;margin:0}
+.js .reveal{opacity:0;translate:0 10px;transition:opacity .8s,translate .8s}
+.js .reveal.seen{opacity:1;translate:0 0}
+#end{color:var(--ink)}
+#end .quote{max-width:28ch;font-size:clamp(1.5rem,6vw,2.1rem);font-style:italic;line-height:1.5;margin-bottom:40px}
+#end .birds{width:min(380px,85vw);height:130px}
+#bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);z-index:5}
+#top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:#0e1a36dd;color:var(--cream);z-index:5;opacity:0;visibility:hidden;transition:.3s}
+#top.on{opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .reveal{opacity:1;translate:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="b" viewBox="-30 -30 60 50" overflow="visible">
+    <path d="M-26 6-13-1C-8-10 6-10 12-6C15-13 25-11 24-4L30-1 23 1C19 12 0 14-12 5Z" fill="currentColor"/>
+    <path class="wing" d="M0 0C-4-14-12-24-22-28C-4-27 9-15 10-2Z" fill="currentColor"/>
+    <circle cx="19" cy="-5" r="1.4" fill="#0e1a36"/>
+  </symbol>
+</svg>
+<div id="bar" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main>
+<section id="home">
+  <svg class="birds fly" viewBox="0 0 260 90" role="img" aria-label="Two small birds flying">
+    <svg class="bird" x="40" y="24" width="66" height="55" style="color:#e2bd78;overflow:visible"><use href="#b"/></svg>
+    <svg class="bird" x="150" y="4" width="54" height="45" style="color:#f7eeda;overflow:visible"><use href="#b"/></svg>
+  </svg>
+  <h1>HAPPY NEW YEAR 2027</h1>
+  <p class="lead">“Another year begins, and somewhere beneath the same sky, I still have a little question...”</p>
+  <button class="cta" id="open">Open your letter</button>
+</section>
+
+<div id="journey">
+<section id="letterSec">
+  <h2 id="letterTitle" tabindex="-1">THE LETTER</h2>
+  <div class="player" id="player">
+    <p>A little song for the new year<small>“happynewyear.mp3”</small></p>
+    <div class="row">
+      <button id="play" aria-label="Play song">▶</button>
+      <div class="track">
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek through the song" disabled>
+        <div class="times"><span id="now">0:00</span><span id="dur">--:--</span></div>
+      </div>
+      <span id="note" aria-hidden="true">♪</span>
+    </div>
+    <p id="err" role="status"></p>
+  </div>
+  <audio id="song" src="./happynewyear.mp3" preload="metadata"></audio>
+
+  <article class="paper">
+    <p class="reveal">To my first bird,</p>
+    <p class="reveal">Happy New Year!</p>
+    <p class="reveal">I hope this year brings you happiness, beautiful memories, unexpected blessings, and everything your heart has been wishing for.</p>
+    <p class="reveal">I don't know if there's still a place for me in your sky, but I wanted to ask something.</p>
+    <p class="reveal q">Can I be your friend again?</p>
+    <p class="reveal">Not to bring back the past or pretend nothing happened. I just miss the thought of being able to talk to you, share little moments, and know how life has been treating you.</p>
+    <p class="reveal">I know things are different now, and I respect that.</p>
+    <p class="reveal">But if there's ever room for one more conversation, I'd be glad to find our way back to being friends.</p>
+    <p class="reveal">Whatever this year brings, I genuinely hope it treats you kindly.</p>
+    <p class="reveal">Happy New Year, my first bird.</p>
+    <p class="reveal sign">— 2 birds</p>
+  </article>
+</section>
+
+<section id="end">
+  <svg class="birds reveal" viewBox="0 0 380 130" role="img" aria-label="Two birds flying together into the sunrise">
+    <svg class="bird" x="90" y="45" width="72" height="60" style="color:#2d3350;overflow:visible"><use href="#b"/></svg>
+    <svg class="bird" x="220" y="15" width="60" height="50" style="color:#3d547a;overflow:visible"><use href="#b"/></svg>
+  </svg>
+  <p class="quote reveal">“New year, new memories, and perhaps a chance for an old friendship to begin again.”</p>
+  <h2 class="reveal" style="color:var(--ink)">Two birds. One little question.</h2>
+  <p class="reveal">Happy New Year 2027.</p>
+  <p class="reveal">— 2 birds</p>
+</section>
+</div>
+</main>
+<button id="top" aria-label="Return to top">↑</button>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id), root=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+
+$('open').onclick=()=>{
+  root.classList.add('open');
+  $('letterSec').scrollIntoView({behavior:calm.matches?'auto':'smooth'});
+  $('letterTitle').focus({preventScroll:true});
+  onScroll();
+};
+
+const reveals=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.1});
+  reveals.forEach(el=>io.observe(el));
+}else reveals.forEach(el=>el.classList.add('seen'));
+
+function onScroll(){
+  const max=root.scrollHeight-innerHeight;
+  $('bar').style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`;
+  $('top').classList.toggle('on',scrollY>400);
+}
+addEventListener('scroll',onScroll,{passive:true});
+$('top').onclick=()=>scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});
+
+const a=$('song'), play=$('play'), seek=$('seek');
+const time=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const fail=()=>{$('err').textContent='The song could not load. Please check that happynewyear.mp3 is beside index.html, then refresh. You can still read the letter.';play.disabled=seek.disabled=true};
+const meta=()=>{if(isFinite(a.duration)&&a.duration>0){$('dur').textContent=time(a.duration);seek.disabled=false}};
+const state=()=>{const on=!a.paused;play.textContent=on?'❚❚':'▶';play.setAttribute('aria-label',on?'Pause song':'Play song');$('player').classList.toggle('playing',on)};
+a.addEventListener('error',fail);
+a.addEventListener('loadedmetadata',meta);
+a.addEventListener('durationchange',meta);
+['play','pause','ended'].forEach(n=>a.addEventListener(n,state));
+a.addEventListener('timeupdate',()=>{$('now').textContent=time(a.currentTime);if(a.duration){seek.value=a.currentTime/a.duration*1000;seek.setAttribute('aria-valuetext',time(a.currentTime))}});
+if(a.error)fail();else meta();
+play.onclick=()=>{
+  if(!a.paused)return a.pause();
+  a.play().catch(()=>{if(a.error)fail();else $('err').textContent='Playback did not start. Please tap play again.'});
+};
+seek.oninput=()=>{if(a.duration)a.currentTime=seek.value/1000*a.duration};
+
+/* stars, glowing motes and distant fireworks */
+const c=$('sky'), x=c.getContext('2d');
+let w,h,stars,sparks=[],next=1500,last=0,raf;
+function size(){
+  const d=Math.min(devicePixelRatio||1,1.5);
+  w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);
+  stars=Array.from({length:Math.min(110,w/6+30)},(_,i)=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.3+.3,p:Math.random()*7,gold:i%8==0}));
+}
+function dot(px,py,r,color,alpha){x.globalAlpha=alpha;x.fillStyle=color;x.beginPath();x.arc(px,py,r,0,7);x.fill()}
+function draw(t){
+  const dt=Math.min(50,t-last)/16;last=t;
+  x.clearRect(0,0,w,h);
+  const fade=Math.min(1,t/3000);
+  stars.forEach(s=>{
+    if(s.gold&&!calm.matches){s.y-=.15*dt;if(s.y<0)s.y=h}
+    dot(s.x,s.y,s.gold?s.r+.8:s.r,s.gold?'#e2bd78':'#fff8e8',fade*(calm.matches?.6:.45+.35*Math.sin(t/900+s.p)));
+  });
+  if(!calm.matches){
+    if(t>next){
+      next=t+2200+Math.random()*2200;
+      const fx=w*(Math.random()<.5?.15:.85),fy=h*(.1+Math.random()*.25),col=['#e2bd78','#dca99a','#a9c3e8'][Math.random()*3|0];
+      for(let i=0;i<28;i++){const g=i/28*6.283,v=.7+Math.random()*.5;sparks.push({x:fx,y:fy,vx:Math.cos(g)*v,vy:Math.sin(g)*v,life:1,col})}
+    }
+    sparks=sparks.filter(p=>p.life>0);
+    sparks.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.008*dt;p.life-=.012*dt;dot(p.x,p.y,1.4,p.col,Math.max(0,p.life)*.6)});
+    raf=requestAnimationFrame(draw);
+  }
+}
+function start(){cancelAnimationFrame(raf);sparks=[];raf=requestAnimationFrame(draw)}
+addEventListener('resize',()=>{if(innerWidth!==w||Math.abs(innerHeight-h)>120){size();start()}onScroll()});
+if(calm.addEventListener)calm.addEventListener('change',start);
+size();start();onScroll();
+})();
+</script>
+</body>
+</html>
